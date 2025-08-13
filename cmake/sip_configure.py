@@ -178,15 +178,6 @@ for extra_define in extra_defines.split(' '):
 # redirect location of generated library
 makefile._target = '"%s"' % os.path.join(output_dir, makefile._target)
 
-# Force c++14
-if sys.platform == 'win32':
-    makefile.extra_cxxflags.append('/std:c++14')
-    # The __cplusplus flag is not properly set on Windows for backwards
-    # compatibilty. This flag sets it correctly
-    makefile.CXXFLAGS.append('/Zc:__cplusplus')
-else:
-    makefile.extra_cxxflags.append('-std=c++14')
-
 # Finalise the Makefile, preparing it to be saved to disk
 makefile.finalise()
 
